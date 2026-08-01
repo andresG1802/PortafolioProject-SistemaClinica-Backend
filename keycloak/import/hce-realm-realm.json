@@ -1,0 +1,72 @@
+{
+  "realm": "hce-realm",
+  "enabled": true,
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Administrador del sistema" },
+      { "name": "MEDICO", "description": "Puede escribir diagnosticos y prescripciones" },
+      { "name": "ENFERMERO", "description": "Puede leer el expediente y registrar notas de evolucion" },
+      { "name": "PACIENTE", "description": "Solo puede consultar su propia informacion" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "hce-gateway",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "username": "dr.garcia",
+      "enabled": true,
+      "email": "dr.garcia@hce.local",
+      "firstName": "Carlos",
+      "lastName": "Garcia",
+      "credentials": [
+        { "type": "password", "value": "medico123", "temporary": false }
+      ],
+      "realmRoles": ["MEDICO"]
+    },
+    {
+      "username": "enf.lopez",
+      "enabled": true,
+      "email": "enf.lopez@hce.local",
+      "firstName": "Maria",
+      "lastName": "Lopez",
+      "credentials": [
+        { "type": "password", "value": "enfermero123", "temporary": false }
+      ],
+      "realmRoles": ["ENFERMERO"]
+    },
+    {
+      "username": "admin.sistema",
+      "enabled": true,
+      "email": "admin.sistema@hce.local",
+      "firstName": "Admin",
+      "lastName": "Sistema",
+      "credentials": [
+        { "type": "password", "value": "admin123", "temporary": false }
+      ],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "paciente.torres",
+      "enabled": true,
+      "email": "paciente.torres@hce.local",
+      "firstName": "Ana",
+      "lastName": "Torres",
+      "credentials": [
+        { "type": "password", "value": "paciente123", "temporary": false }
+      ],
+      "realmRoles": ["PACIENTE"]
+    }
+  ]
+}

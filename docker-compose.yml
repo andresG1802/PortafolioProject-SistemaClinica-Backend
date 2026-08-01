@@ -1,0 +1,106 @@
+name: historia-clinica-electronica
+
+services:
+  postgres-pacientes:
+    image: postgres:16-alpine
+    container_name: hce-postgres-pacientes
+    environment:
+      POSTGRES_DB: pacientes_db
+      POSTGRES_USER: pacientes_user
+      POSTGRES_PASSWORD: pacientes_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - hce_pacientes_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pacientes_user -d pacientes_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-expedientes:
+    image: postgres:16-alpine
+    container_name: hce-postgres-expedientes
+    environment:
+      POSTGRES_DB: expedientes_db
+      POSTGRES_USER: expedientes_user
+      POSTGRES_PASSWORD: expedientes_pass
+    ports:
+      - "5436:5432"
+    volumes:
+      - hce_expedientes_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expedientes_user -d expedientes_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-citas:
+    image: postgres:16-alpine
+    container_name: hce-postgres-citas
+    environment:
+      POSTGRES_DB: citas_db
+      POSTGRES_USER: citas_user
+      POSTGRES_PASSWORD: citas_pass
+    ports:
+      - "5437:5432"
+    volumes:
+      - hce_citas_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U citas_user -d citas_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-recetas:
+    image: postgres:16-alpine
+    container_name: hce-postgres-recetas
+    environment:
+      POSTGRES_DB: recetas_db
+      POSTGRES_USER: recetas_user
+      POSTGRES_PASSWORD: recetas_pass
+    ports:
+      - "5438:5432"
+    volumes:
+      - hce_recetas_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recetas_user -d recetas_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-auditoria:
+    image: postgres:16-alpine
+    container_name: hce-postgres-auditoria
+    environment:
+      POSTGRES_DB: auditoria_db
+      POSTGRES_USER: auditoria_user
+      POSTGRES_PASSWORD: auditoria_pass
+    ports:
+      - "5439:5432"
+    volumes:
+      - hce_auditoria_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auditoria_user -d auditoria_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    container_name: hce-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import
+
+volumes:
+  hce_pacientes_data:
+  hce_expedientes_data:
+  hce_citas_data:
+  hce_recetas_data:
+  hce_auditoria_data:
