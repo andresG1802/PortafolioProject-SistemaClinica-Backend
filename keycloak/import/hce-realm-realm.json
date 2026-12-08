@@ -25,6 +25,7 @@
   ],
   "users": [
     {
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
       "username": "dr.garcia",
       "enabled": true,
       "email": "dr.garcia@hce.local",
@@ -36,6 +37,7 @@
       "realmRoles": ["MEDICO"]
     },
     {
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
       "username": "enf.lopez",
       "enabled": true,
       "email": "enf.lopez@hce.local",
@@ -47,6 +49,7 @@
       "realmRoles": ["ENFERMERO"]
     },
     {
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
       "username": "admin.sistema",
       "enabled": true,
       "email": "admin.sistema@hce.local",
@@ -58,6 +61,7 @@
       "realmRoles": ["ADMIN"]
     },
     {
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
       "username": "paciente.torres",
       "enabled": true,
       "email": "paciente.torres@hce.local",

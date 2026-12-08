@@ -6,3 +6,6 @@ target/
 .vscode/
 .DS_Store
 HELP.md
+
+__pycache__/
+*.pyc
